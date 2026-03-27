@@ -1,0 +1,42 @@
+[
+  {
+    "order_id": "1001",
+    "customer": "Alice Smith",
+    "city": "New York,US",
+    "status": "Pending",
+    "weather": null,
+    "delay_reason": null,
+    "apology_message": null,
+    "last_updated": null
+  },
+  {
+    "order_id": "1002",
+    "customer": "Bob Jones",
+    "city": "Mumbai,IN",
+    "status": "Pending",
+    "weather": null,
+    "delay_reason": null,
+    "apology_message": null,
+    "last_updated": null
+  },
+  {
+    "order_id": "1003",
+    "customer": "Charlie Green",
+    "city": "London,GB",
+    "status": "Delayed",
+    "weather": null,
+    "delay_reason": null,
+    "apology_message": null,
+    "last_updated": null
+  },
+  {
+    "order_id": "1004",
+    "customer": "Test User",
+    "city": "InvalidCity123",
+    "status": "Error",
+    "weather": null,
+    "delay_reason": null,
+    "apology_message": null,
+    "last_updated": null
+  }
+]

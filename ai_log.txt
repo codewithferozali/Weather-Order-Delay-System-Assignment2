@@ -1,0 +1,43 @@
+# AI Log — Prompts Used to Build This Project
+
+This document lists the AI prompts used during development, as required by the assignment.
+
+---
+
+## 1. Parallel Fetching Logic
+
+**Prompt used:**
+> "Write an async Python function that takes a list of order dictionaries and fetches the current weather for each city from the OpenWeatherMap API **concurrently** using `asyncio.gather`. Each fetch should use `aiohttp`. The function should return the list of orders enriched with `weather_main` and `weather_desc` fields."
+
+**What it produced:**  
+The `fetch_weather` and `fetch_all_weather` functions in `main.py`. Key insight was using `asyncio.gather(*tasks)` where `tasks` is a list comprehension of coroutines — this fires all HTTP requests at the same time rather than awaiting them one by one.
+
+---
+
+## 2. Error Handling Logic
+
+**Prompt used:**
+> "The city `InvalidCity123` will return a 404 from the OpenWeatherMap API. Write error handling so that: (1) the HTTP error is logged with the city name and status code, (2) the script does NOT crash and continues processing the remaining cities, and (3) the order is marked with status `'Error'` in the final JSON output."
+
+**What it produced:**  
+The `try/except` block inside `fetch_weather` that catches HTTP non-200 responses, timeouts, and unexpected exceptions. The function always returns a dict (never raises), so `asyncio.gather` collects results for all cities — including failed ones — and the `apply_delay_logic` function checks for the `fetch_error` key to skip delay logic gracefully.
+
+---
+
+## 3. Weather-Aware Apology Generator
+
+**Prompt used:**
+> "Write a Python function that calls the Anthropic Claude API to generate a short, warm, personalized apology message for a customer whose delivery has been delayed due to bad weather. The function should accept an order dict containing customer name, city, and weather description. It should fall back to a hardcoded template string if the API call fails."
+
+**What it produced:**  
+The `generate_apology` function in `main.py`. It builds a specific prompt with the customer's first name, city, and weather condition, then calls `claude-sonnet-4-20250514` via the `anthropic` Python SDK. The fallback ensures the script never crashes due to an AI API error.
+
+---
+
+## 4. Overall Script Architecture
+
+**Prompt used:**
+> "Structure a Python async script that: loads `orders.json`, fetches weather for all cities concurrently, applies a 'Rain/Snow/Extreme → Delayed' rule, generates an AI apology for delayed orders, handles errors for invalid cities without crashing, and writes the updated statuses back to `orders.json`."
+
+**What it produced:**  
+The top-level `main()` coroutine and the separation of concerns into `fetch_all_weather`, `apply_delay_logic`, and `generate_apology` — making each piece independently testable.
